@@ -3,6 +3,7 @@ import { About } from './components/About'
 import { Expertise } from './components/Expertise'
 import { Experience } from './components/Experience'
 import { Skills } from './components/Skills'
+import { Education } from './components/Education'
 
 function App() {
   return (
@@ -12,6 +13,7 @@ function App() {
       <Expertise />
       <Experience />
       <Skills />
+      <Education />
     </main>
   )
 }
