@@ -39,7 +39,7 @@ export const profile: Profile = {
   ],
   summary: [
     "I'm a senior software engineer with 14 years of full-stack experience, specialising in payments, billing and fintech. Most recently I was on the Orders & Subscriptions team at Rebilly, delivering subscription lifecycle features end to end on a multi-tenant SaaS billing platform, from REST API design to production, including proration, trials, coupons and multi-currency billing.",
-    'I build backends in PHP/Symfony/Laravel, Go and Python, and frontends in React, Vue.js. My MSc in Cyber Security gives me a security-first mindset in design and code review, and I use AI-assisted development tools daily without compromising on quality.',
+    'I build backends in PHP/Symfony/Laravel, Go and Python, and frontends in React and Vue.js. My MSc in Cyber Security gives me a security-first mindset in design and code review, and I use AI-assisted development tools daily without compromising on quality.',
   ],
   waysOfWorking: ['Shape Up', 'Scrum', 'Kanban', 'Jira', 'Git (Gitflow)'],
 }
