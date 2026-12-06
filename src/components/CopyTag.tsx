@@ -56,10 +56,15 @@ export function CopyTag({ value }: CopyTagProps) {
       className="rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
       <Tag>
-        <span className="inline-flex items-center gap-1">
-          {copied && (
-            <Check className="size-3.5 text-emerald-500" strokeWidth={3} aria-hidden="true" />
-          )}
+        {/* Extra side padding reserves room for the checkmark, so the chip never changes width */}
+        <span className="relative inline-block px-2.5">
+          <Check
+            className={`absolute top-1/2 -left-1.5 size-3 -translate-y-1/2 text-emerald-500 transition-opacity ${
+              copied ? 'opacity-100' : 'opacity-0'
+            }`}
+            strokeWidth={3}
+            aria-hidden="true"
+          />
           {value}
         </span>
       </Tag>
