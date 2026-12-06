@@ -13,8 +13,8 @@ export function Skills() {
             <dd>
               <ul className="flex flex-wrap gap-2">
                 {group.skills.map((skill) => (
-                  <li key={skill.name}>
-                    <Tag highlighted={skill.core}>{skill.name}</Tag>
+                  <li key={skill}>
+                    <Tag>{skill}</Tag>
                   </li>
                 ))}
               </ul>
@@ -22,11 +22,6 @@ export function Skills() {
           </div>
         ))}
       </dl>
-
-      <p className="mt-6 flex items-center gap-2 text-xs text-subtle">
-        <span className="size-3 rounded-full bg-accent" aria-hidden="true" />
-        Core stack
-      </p>
     </Section>
   )
 }

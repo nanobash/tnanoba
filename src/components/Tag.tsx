@@ -2,16 +2,11 @@ import type { ReactNode } from 'react'
 
 type TagProps = {
   children: ReactNode
-  highlighted?: boolean
 }
 
-export function Tag({ children, highlighted = false }: TagProps) {
+export function Tag({ children }: TagProps) {
   return (
-    <span
-      className={`inline-block rounded-full px-3 py-1 text-xs font-medium ${
-        highlighted ? 'bg-accent text-on-accent' : 'bg-accent-soft text-accent'
-      }`}
-    >
+    <span className="inline-block rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent">
       {children}
     </span>
   )
