@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* dark: utilities follow the .dark class on <html>, set by the theme toggle */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /*
  * Semantic colour tokens. Components use these (bg-page, text-fg, text-accent…)
  * instead of raw palette colours, so each theme is defined in one place.
@@ -26,6 +29,20 @@
   --accent: #1e3a8a;
   --accent-soft: #eef2fb;
   --on-accent: #ffffff;
+  color-scheme: light;
+}
+
+.dark {
+  --page: #0b1120;
+  --surface: #111a2e;
+  --fg: #e2e8f0;
+  --muted: #a3b0c2;
+  --subtle: #8391a7;
+  --line: #1f2a40;
+  --accent: #8fb4ff;
+  --accent-soft: rgb(143 180 255 / 0.12);
+  --on-accent: #0b1120;
+  color-scheme: dark;
 }
 
 html {

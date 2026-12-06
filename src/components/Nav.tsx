@@ -1,5 +1,6 @@
 import { Menu, X } from 'lucide-react'
 import { useState } from 'react'
+import { ThemeToggle } from './ThemeToggle'
 
 const links = [
   { href: '#about', label: 'About' },
@@ -33,6 +34,8 @@ export function Nav() {
               </li>
             ))}
           </ul>
+
+          <ThemeToggle />
 
           <button
             type="button"
