@@ -32,6 +32,15 @@ export function Hero() {
           </li>
         ))}
       </ul>
+
+      <dl className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {profile.stats.map((stat) => (
+          <div key={stat.label} className="flex flex-col-reverse rounded-lg bg-slate-100 p-4">
+            <dt className="text-sm text-slate-500">{stat.label}</dt>
+            <dd className="text-2xl font-bold">{stat.value}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   )
 }

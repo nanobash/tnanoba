@@ -3,6 +3,11 @@ export type Link = {
   href: string
 }
 
+export type Stat = {
+  value: string
+  label: string
+}
+
 export type Profile = {
   name: string
   role: string
@@ -10,6 +15,7 @@ export type Profile = {
   location: string
   openToWork: boolean
   links: Link[]
+  stats: Stat[]
 }
 
 export const profile: Profile = {
@@ -22,5 +28,11 @@ export const profile: Profile = {
     { label: 'GitHub', href: 'https://github.com/nanobash' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/nanobash' },
     { label: 'Stack Overflow', href: 'https://stackoverflow.com/users/nanobash' },
+  ],
+  stats: [
+    { value: '14+', label: 'years of experience' },
+    { value: '7', label: 'companies' },
+    { value: '4', label: 'countries' },
+    { value: 'MSc', label: 'Cyber Security' },
   ],
 }
