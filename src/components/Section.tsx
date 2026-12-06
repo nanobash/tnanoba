@@ -9,8 +9,8 @@ type SectionProps = {
 
 export function Section({ id, number, title, children }: SectionProps) {
   return (
-    <section id={id} className="border-t border-slate-200 py-16">
-      <h2 className="mb-8 font-mono text-sm text-blue-900">
+    <section id={id} className="border-t border-line py-16">
+      <h2 className="mb-8 font-mono text-sm text-accent">
         {number} · {title}
       </h2>
 

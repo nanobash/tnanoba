@@ -12,11 +12,11 @@ export function Hero() {
 
       <h1 className="text-5xl font-bold tracking-tight">{profile.name}</h1>
 
-      <p className="mt-3 text-2xl font-semibold text-slate-500">{profile.role}</p>
+      <p className="mt-3 text-2xl font-semibold text-subtle">{profile.role}</p>
 
       <p className="mt-6 max-w-xl text-lg">{profile.tagline}</p>
 
-      <p className="mt-2 text-sm text-slate-400">{profile.location}</p>
+      <p className="mt-2 text-sm text-subtle">{profile.location}</p>
 
       <ul className="mt-8 flex flex-wrap gap-6">
         {profile.links.map((link) => (
@@ -35,8 +35,8 @@ export function Hero() {
 
       <dl className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {profile.stats.map((stat) => (
-          <div key={stat.label} className="flex flex-col-reverse rounded-lg bg-slate-100 p-4">
-            <dt className="text-sm text-slate-500">{stat.label}</dt>
+          <div key={stat.label} className="flex flex-col-reverse rounded-lg bg-surface p-4">
+            <dt className="text-sm text-subtle">{stat.label}</dt>
             <dd className="text-2xl font-bold">{stat.value}</dd>
           </div>
         ))}

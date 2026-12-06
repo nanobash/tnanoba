@@ -1,1 +1,43 @@
 @import 'tailwindcss';
+
+/*
+ * Semantic colour tokens. Components use these (bg-page, text-fg, text-accent…)
+ * instead of raw palette colours, so each theme is defined in one place.
+ */
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+}
+
+:root {
+  --page: #ffffff;
+  --surface: #f5f7fb;
+  --fg: #0f172a;
+  --muted: #475569;
+  --subtle: #64748b;
+  --line: #e2e8f0;
+  --accent: #1e3a8a;
+  --accent-soft: #eef2fb;
+  --on-accent: #ffffff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-page text-fg antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

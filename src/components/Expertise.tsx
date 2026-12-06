@@ -17,10 +17,10 @@ export function Expertise() {
           const Icon = icons[area.icon]
 
           return (
-            <article key={area.title} className="rounded-xl border border-slate-200 p-6">
-              <Icon className="size-6 text-blue-900" aria-hidden="true" />
+            <article key={area.title} className="rounded-xl border border-line p-6">
+              <Icon className="size-6 text-accent" aria-hidden="true" />
               <h3 className="mt-4 font-semibold">{area.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{area.description}</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{area.description}</p>
             </article>
           )
         })}

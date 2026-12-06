@@ -20,22 +20,22 @@ function JobHeader({ job }: { job: Job }) {
               href={job.url}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 text-blue-900 hover:underline"
+              className="inline-flex items-center gap-1 text-accent hover:underline"
             >
               @ {job.company}
               <ExternalLink className="size-3.5" aria-hidden="true" />
             </a>
           ) : (
-            <span className="text-blue-900">@ {job.company}</span>
+            <span className="text-accent">@ {job.company}</span>
           )}
         </h3>
 
-        <p className="shrink-0 font-mono text-sm text-slate-500">
+        <p className="shrink-0 font-mono text-sm text-subtle">
           {job.start} – {job.end}
         </p>
       </div>
 
-      <p className="mt-1 text-sm text-slate-500">{meta}</p>
+      <p className="mt-1 text-sm text-subtle">{meta}</p>
     </div>
   )
 }
@@ -51,7 +51,7 @@ function JobDetails({ job }: { job: Job }) {
         ))}
       </ul>
 
-      <ul className="mt-4 list-disc space-y-1.5 pl-5 text-slate-600 marker:text-blue-900">
+      <ul className="mt-4 list-disc space-y-1.5 pl-5 text-muted marker:text-accent">
         {job.highlights.map((highlight) => (
           <li key={highlight}>{highlight}</li>
         ))}
@@ -66,12 +66,12 @@ export function Experience() {
 
   return (
     <Section id="experience" number="03" title="Experience">
-      <ol className="space-y-12 border-l border-slate-200 pl-6">
+      <ol className="space-y-12 border-l border-line pl-6">
         {recent.map((job, index) => (
           <li key={`${job.company}-${job.start}`} className="relative">
             <span
-              className={`absolute top-1.5 -left-[31px] size-3 rounded-full border-2 border-blue-900 ${
-                index === 0 ? 'bg-blue-900' : 'bg-white'
+              className={`absolute top-1.5 -left-[31px] size-3 rounded-full border-2 border-accent ${
+                index === 0 ? 'bg-accent' : 'bg-page'
               }`}
             />
             <JobHeader job={job} />
@@ -80,18 +80,18 @@ export function Experience() {
         ))}
       </ol>
 
-      <p className="mt-14 mb-4 text-sm text-slate-500">Earlier experience</p>
+      <p className="mt-14 mb-4 text-sm text-subtle">Earlier experience</p>
 
       <ul className="space-y-3">
         {earlier.map((job) => (
           <li key={`${job.company}-${job.start}`}>
-            <details className="group rounded-lg border border-slate-200 px-4 py-3">
+            <details className="group rounded-lg border border-line px-4 py-3">
               <summary className="flex cursor-pointer list-none items-start gap-3 [&::-webkit-details-marker]:hidden">
                 <div className="flex-1">
                   <JobHeader job={job} />
                 </div>
                 <ChevronDown
-                  className="mt-1 size-4 shrink-0 text-slate-400 transition-transform group-open:rotate-180"
+                  className="mt-1 size-4 shrink-0 text-subtle transition-transform group-open:rotate-180"
                   aria-hidden="true"
                 />
               </summary>
