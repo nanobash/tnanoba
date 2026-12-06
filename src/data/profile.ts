@@ -1,6 +1,9 @@
+export type LinkIcon = 'github' | 'linkedin' | 'stackoverflow'
+
 export type Link = {
   label: string
   href: string
+  icon: LinkIcon
 }
 
 export type Stat = {
@@ -18,6 +21,11 @@ export type Profile = {
   stats: Stat[]
   summary: string[]
   waysOfWorking: string[]
+  email: string
+  contact: {
+    heading: string
+    note: string
+  }
 }
 
 export const profile: Profile = {
@@ -27,9 +35,13 @@ export const profile: Profile = {
   location: 'Tbilisi, Georgia · Remote',
   openToWork: true,
   links: [
-    { label: 'GitHub', href: 'https://github.com/nanobash' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/nanobash' },
-    { label: 'Stack Overflow', href: 'https://stackoverflow.com/users/nanobash' },
+    { label: 'GitHub', href: 'https://github.com/nanobash', icon: 'github' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/nanobash', icon: 'linkedin' },
+    {
+      label: 'Stack Overflow',
+      href: 'https://stackoverflow.com/users/nanobash',
+      icon: 'stackoverflow',
+    },
   ],
   stats: [
     { value: '14+', label: 'years of experience' },
@@ -42,4 +54,9 @@ export const profile: Profile = {
     'I build backends in PHP/Symfony/Laravel, Go and Python, and frontends in React and Vue.js. My MSc in Cyber Security gives me a security-first mindset in design and code review, and I use AI-assisted development tools daily without compromising on quality.',
   ],
   waysOfWorking: ['Shape Up', 'Scrum', 'Kanban', 'Jira', 'Git (Gitflow)'],
+  email: 'tnanobashvili92@gmail.com',
+  contact: {
+    heading: "Let's build something reliable",
+    note: 'Open to senior full-stack and backend roles, remote or in Tbilisi. The quickest way to reach me is by email or LinkedIn.',
+  },
 }
