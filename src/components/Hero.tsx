@@ -2,7 +2,7 @@ import { profile } from '../data/profile'
 
 export function Hero() {
   return (
-    <section className="flex min-h-screen flex-col justify-center">
+    <section id="top" className="flex min-h-[calc(100svh-4rem)] flex-col justify-center py-16">
       {profile.openToWork && (
         <p className="mb-6 inline-flex w-fit items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-sm font-medium text-emerald-700">
           <span className="size-2 rounded-full bg-emerald-500" />

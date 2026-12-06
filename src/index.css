@@ -30,6 +30,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Keep section headings clear of the sticky 4rem header when jumping to an anchor */
+  scroll-padding-top: 5rem;
 }
 
 body {

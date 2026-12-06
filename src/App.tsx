@@ -1,3 +1,4 @@
+import { Nav } from './components/Nav'
 import { Hero } from './components/Hero'
 import { About } from './components/About'
 import { Expertise } from './components/Expertise'
@@ -10,6 +11,7 @@ import { Footer } from './components/Footer'
 function App() {
   return (
     <>
+      <Nav />
       <main className="mx-auto max-w-3xl px-6">
         <Hero />
         <About />
