@@ -1,6 +1,7 @@
 import { ChevronDown, ExternalLink } from 'lucide-react'
 import { experience, type Job } from '../data/experience'
 import { Section } from './Section'
+import { Tag } from './Tag'
 
 const RECENT_COUNT = 3
 
@@ -44,11 +45,8 @@ function JobDetails({ job }: { job: Job }) {
     <>
       <ul className="mt-3 flex flex-wrap gap-2">
         {job.tags.map((tag) => (
-          <li
-            key={tag}
-            className="rounded-full bg-blue-50 px-3 py-0.5 text-xs font-medium text-blue-900"
-          >
-            {tag}
+          <li key={tag}>
+            <Tag>{tag}</Tag>
           </li>
         ))}
       </ul>

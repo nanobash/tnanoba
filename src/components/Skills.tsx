@@ -1,5 +1,6 @@
 import { skillGroups } from '../data/skills'
 import { Section } from './Section'
+import { Tag } from './Tag'
 
 export function Skills() {
   return (
@@ -12,13 +13,8 @@ export function Skills() {
             <dd>
               <ul className="flex flex-wrap gap-2">
                 {group.skills.map((skill) => (
-                  <li
-                    key={skill.name}
-                    className={`rounded-full px-3 py-1 text-xs font-medium ${
-                      skill.core ? 'bg-blue-900 text-white' : 'bg-blue-50 text-blue-900'
-                    }`}
-                  >
-                    {skill.name}
+                  <li key={skill.name}>
+                    <Tag highlighted={skill.core}>{skill.name}</Tag>
                   </li>
                 ))}
               </ul>
