@@ -5,10 +5,7 @@ import { ButtonLink } from './ButtonLink'
 
 export function Hero() {
   return (
-    <section
-      id="top"
-      className="flex min-h-[calc(100svh-4rem)] flex-col justify-center py-12 sm:py-16"
-    >
+    <section id="top" className="flex flex-col pt-16 pb-20 sm:pt-24 sm:pb-28">
       {profile.openToWork && (
         <p className="mb-6 inline-flex w-fit items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-sm font-medium text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300">
           <span className="size-2 rounded-full bg-emerald-500" aria-hidden="true" />
