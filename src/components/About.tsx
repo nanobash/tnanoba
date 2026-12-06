@@ -4,7 +4,7 @@ import { Section } from './Section'
 export function About() {
   return (
     <Section id="about" number="01" title="About">
-      <div className="max-w-2xl space-y-4 text-justify text-lg leading-relaxed text-slate-600 hyphens-auto">
+      <div className="max-w-2xl space-y-4 text-justify text-lg leading-relaxed hyphens-auto text-slate-600">
         {profile.summary.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}

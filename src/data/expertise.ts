@@ -10,21 +10,25 @@ export const expertise: ExpertiseArea[] = [
   {
     icon: 'billing',
     title: 'Subscription billing',
-    description: 'Proration for mid-cycle plan changes, free trials, coupons and multi-currency billing on multi-tenant SaaS platforms.',
+    description:
+      'Proration for mid-cycle plan changes, free trials, coupons and multi-currency billing on multi-tenant SaaS platforms.',
   },
   {
     icon: 'payments',
     title: 'Payments and fintech',
-    description: 'Stripe integrations, cryptocurrency wallet transaction processing, online credit and high-concurrency top-up systems.',
+    description:
+      'Stripe integrations, cryptocurrency wallet transaction processing, online credit and high-concurrency top-up systems.',
   },
   {
     icon: 'fullstack',
     title: 'Full-stack delivery',
-    description: 'REST APIs documented with OpenAPI, shipped together with React and Vue.js frontends.',
+    description:
+      'REST APIs documented with OpenAPI, shipped together with React and Vue.js frontends.',
   },
   {
     icon: 'security',
     title: 'Security-minded engineering',
-    description: 'An MSc in Cyber Security applied to system design, code review and handling sensitive financial data.',
+    description:
+      'An MSc in Cyber Security applied to system design, code review and handling sensitive financial data.',
   },
 ]
