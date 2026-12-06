@@ -31,7 +31,8 @@ export type Profile = {
 export const profile: Profile = {
   name: 'Tornike Nanobashvili',
   role: 'Senior Software Engineer',
-  tagline: 'I build billing and payment systems that get the numbers right.',
+  tagline:
+    '14 years engineering the systems where money moves: billing and subscriptions, payments, and cryptocurrency wallets, built end to end.',
   location: 'Tbilisi, Georgia · Remote',
   openToWork: true,
   links: [
