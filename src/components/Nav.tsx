@@ -28,7 +28,10 @@ export function Nav() {
           <ul className="hidden items-center gap-6 text-sm text-muted md:flex">
             {links.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className="transition hover:text-accent">
+                <a
+                  href={link.href}
+                  className="relative py-1 transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-accent after:transition-transform after:duration-200 hover:text-accent hover:after:scale-x-100 focus-visible:text-accent focus-visible:after:scale-x-100 motion-reduce:after:transition-none"
+                >
                   {link.label}
                 </a>
               </li>
@@ -56,7 +59,7 @@ export function Nav() {
             <li key={link.href}>
               <a
                 href={link.href}
-                className="block py-3 text-muted hover:text-accent"
+                className="-mx-3 block rounded-lg px-3 py-3 text-muted transition-colors hover:bg-surface hover:text-accent"
                 onClick={() => setOpen(false)}
               >
                 {link.label}
