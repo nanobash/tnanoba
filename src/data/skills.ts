@@ -35,7 +35,7 @@ export const skillGroups: SkillGroup[] = [
       'Webpack',
       'Babel',
       'HTML5',
-      'CSS3 / Sass / Less',
+      'CSS3 / Sass / Less / Tailwind CSS',
     ],
   },
   {
