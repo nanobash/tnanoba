@@ -56,10 +56,10 @@ export function CopyTag({ value }: CopyTagProps) {
       className="rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
       <Tag>
-        {/* Extra side padding reserves room for the checkmark, so the chip never changes width */}
-        <span className="relative inline-block px-2.5">
+        {/* The checkmark sits in the tag's left padding, so the chip never changes width */}
+        <span className="relative inline-block">
           <Check
-            className={`absolute top-1/2 -left-1.5 size-3 -translate-y-1/2 text-emerald-500 transition-opacity ${
+            className={`absolute top-1/2 -left-4 size-3 -translate-y-1/2 text-emerald-500 transition-opacity ${
               copied ? 'opacity-100' : 'opacity-0'
             }`}
             strokeWidth={3}
