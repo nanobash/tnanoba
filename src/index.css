@@ -17,6 +17,13 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-on-accent: var(--on-accent);
+  --color-tag: var(--tag);
+  --color-tag-fg: var(--tag-fg);
+  --color-tag-border: var(--tag-border);
+  --color-tag-hover: var(--tag-hover);
+  --color-tag-hover-fg: var(--tag-hover-fg);
+  --color-tag-hover-border: var(--tag-hover-border);
+  --color-tag-glow: var(--tag-glow);
 }
 
 :root {
@@ -29,6 +36,13 @@
   --accent: #1e3a8a;
   --accent-soft: #eef2fb;
   --on-accent: #ffffff;
+  --tag: #f3f6fc;
+  --tag-fg: #1e3a8a;
+  --tag-border: #d8e1f3;
+  --tag-hover: #1e3a8a;
+  --tag-hover-fg: #ffffff;
+  --tag-hover-border: #1e3a8a;
+  --tag-glow: rgb(30 58 138 / 0.18);
   color-scheme: light;
 }
 
@@ -42,6 +56,13 @@
   --accent: #8fb4ff;
   --accent-soft: rgb(143 180 255 / 0.12);
   --on-accent: #0b1120;
+  --tag: #131c30;
+  --tag-fg: #c2d1ee;
+  --tag-border: #233150;
+  --tag-hover: #1b2a4a;
+  --tag-hover-fg: #ffffff;
+  --tag-hover-border: #6d8fd8;
+  --tag-glow: rgb(109 143 216 / 0.25);
   color-scheme: dark;
 }
 
