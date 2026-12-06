@@ -1,6 +1,6 @@
 import { skillGroups } from '../data/skills'
 import { Section } from './Section'
-import { Tag } from './Tag'
+import { CopyTag } from './CopyTag'
 
 export function Skills() {
   return (
@@ -14,7 +14,7 @@ export function Skills() {
               <ul className="flex flex-wrap gap-2">
                 {group.skills.map((skill) => (
                   <li key={skill}>
-                    <Tag>{skill}</Tag>
+                    <CopyTag value={skill} />
                   </li>
                 ))}
               </ul>
