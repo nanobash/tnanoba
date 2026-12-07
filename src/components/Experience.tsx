@@ -1,7 +1,7 @@
 import { ChevronDown, ExternalLink } from 'lucide-react'
 import { experience, type Job } from '../data/experience'
 import { Section } from './Section'
-import { Tag } from './Tag'
+import { CopyTag } from './CopyTag'
 
 const RECENT_COUNT = 3
 
@@ -46,7 +46,7 @@ function JobDetails({ job }: { job: Job }) {
       <ul className="mt-3 flex flex-wrap gap-2">
         {job.tags.map((tag) => (
           <li key={tag}>
-            <Tag>{tag}</Tag>
+            <CopyTag value={tag} />
           </li>
         ))}
       </ul>
