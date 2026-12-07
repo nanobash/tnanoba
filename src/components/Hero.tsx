@@ -17,7 +17,7 @@ export function Hero() {
 
       <p className="mt-3 text-xl font-semibold text-subtle sm:text-2xl">{profile.role}</p>
 
-      <p className="mt-6 max-w-xl text-lg text-muted">{profile.tagline}</p>
+      <p className="mt-6 max-w-xl text-justify text-lg text-muted">{profile.tagline}</p>
 
       <p className="mt-2 text-sm text-subtle">{profile.location}</p>
 
