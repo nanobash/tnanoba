@@ -58,6 +58,6 @@ export const profile: Profile = {
   email: 'tnanobashvili92@gmail.com',
   contact: {
     heading: "Let's build something reliable",
-    note: 'Open to senior full-stack and backend roles, remote or in Tbilisi. The quickest way to reach me is by email or LinkedIn.',
+    note: 'Open to senior full-stack and backend roles, remote or in Tbilisi, Georgia. The quickest way to reach me is by email or LinkedIn.',
   },
 }
