@@ -13,7 +13,7 @@ function JobHeader({ job }: { job: Job }) {
   return (
     <div>
       <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
-        <h3 className="font-semibold">
+        <h4 className="font-semibold">
           {job.role}{' '}
           {job.url ? (
             <a
@@ -28,7 +28,7 @@ function JobHeader({ job }: { job: Job }) {
           ) : (
             <span className="text-accent">@ {job.company}</span>
           )}
-        </h3>
+        </h4>
 
         <p className="shrink-0 font-mono text-sm text-subtle">
           {job.start} – {job.end}
@@ -66,6 +66,8 @@ export function Experience() {
 
   return (
     <Section id="experience" number="02" title="Experience">
+      <h3 className="mb-6 text-sm text-subtle">Recent experience</h3>
+
       <ol className="space-y-12 border-l border-line pl-6">
         {recent.map((job, index) => (
           <li key={`${job.company}-${job.start}`} className="relative">
@@ -80,7 +82,7 @@ export function Experience() {
         ))}
       </ol>
 
-      <p className="mt-14 mb-4 text-sm text-subtle">Earlier experience</p>
+      <h3 className="mt-14 mb-4 text-sm text-subtle">Earlier experience</h3>
 
       <ul className="space-y-3">
         {earlier.map((job) => (
