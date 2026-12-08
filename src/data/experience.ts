@@ -30,7 +30,7 @@ export const experience: Job[] = [
       'Built free trials, coupons and discounts, giving merchants flexible pricing options',
       'Designed and extended REST API endpoints for orders and subscriptions, documented with OpenAPI',
       'Delivered Vue.js frontend features for orders and subscriptions, shipping changes across both API and UI',
-      'Maintained supporting services written in Python alongside the core billing platform',
+      'Maintained supporting services written in Python alongside the core platform',
     ],
   },
   {
