@@ -33,3 +33,13 @@ pnpm dev
 ```
 
 The CV content lives in `src/data/`, separate from the components that render it. The downloadable PDF is `public/Tornike_Nanobashvili_CV.pdf`; when the content changes, export a new PDF so the two stay in sync.
+
+## Checks
+
+The **Verify** workflow runs on every push to any branch: ESLint (`pnpm lint`), Prettier (`pnpm format:check`), and the type check and build (`pnpm build`).
+
+## Deploying
+
+The site is live at [tnanoba.com](https://tnanoba.com). To deploy the latest `main`, open **Actions → Deploy → Run workflow**.
+
+The **Deploy** workflow runs the same checks as Verify, uploads the built site next to the live one, switches over, and checks that tnanoba.com serves the new build. If it doesn't, the previous build is put back. See [`.github/workflows/deploy.yaml`](.github/workflows/deploy.yaml) for the server layout and the secrets it needs.
