@@ -1,6 +1,6 @@
 # Tornike Nanobashvili · Portfolio
 
-My personal portfolio and online CV. I'm a Senior Software Engineer with 14 years of full-stack experience, focused on payments, billing and fintech.
+My personal portfolio and online CV. I'm a Senior Software Engineer with 14+ years of full-stack experience, focused on payments, billing and fintech.
 
 The site is a single page that covers:
 
