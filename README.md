@@ -42,4 +42,4 @@ The **Verify** workflow runs on every push to any branch: ESLint (`pnpm lint`), 
 
 The site is live at [tnanoba.com](https://tnanoba.com). To deploy the latest `main`, open **Actions → Deploy → Run workflow**.
 
-The **Deploy** workflow runs the same checks as Verify, uploads the built site next to the live one, switches over, and checks that tnanoba.com serves the new build. If it doesn't, the previous build is put back. See [`.github/workflows/deploy.yaml`](.github/workflows/deploy.yaml) for the server layout and the secrets it needs.
+The **Deploy** workflow runs the same checks as Verify, syncs the built site to the server, and checks that tnanoba.com serves the new build. See [`.github/workflows/deploy.yaml`](.github/workflows/deploy.yaml) for the server setup and the secrets it needs.

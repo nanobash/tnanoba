@@ -1,14 +1,10 @@
 # Deploy: puts the latest main live on tnanoba.com. Started by hand only:
 # Actions -> Deploy -> Run workflow.
 #
-# It checks the code as Verify does (lint, format, types and build), then
-# uploads dist/ to the droplet beside the live build, swaps it in, and checks
-# that tnanoba.com serves it. If it does not, the previous build is put back.
+# It checks the code as Verify does (lint, format, types and build), syncs
+# dist/ into /var/www/tnanoba on the droplet (the folder Nginx serves for
+# tnanoba.com), and checks that tnanoba.com serves the new build.
 #
-# On the droplet, Nginx serves /var/www/tnanoba/html for tnanoba.com:
-#   html       the live build
-#   html.new   the upload in progress (or a build that failed the check)
-#   html.prev  the build before the live one
 # The job logs in as ghvino, the user that also runs ghvinobistve.com on the
 # same droplet; ghvino must own /var/www/tnanoba. The site is static, so
 # nothing is restarted and the job uses no sudo.
@@ -102,27 +98,12 @@ jobs:
             StrictHostKeyChecking yes
           EOF
 
-      # Into html.new, beside the live build. It starts empty, so nothing
-      # left from an earlier failed upload goes live. Files that did not
-      # change are hard-linked from the live build instead of sent.
+      # Files that did not change are skipped. --delay-updates puts the
+      # changed files in place together at the end, and --delete-after
+      # removes the old build's files only then, so visitors never get a
+      # new index.html pointing at JS or CSS that is not there yet.
       - name: Upload the build
-        run: |
-          ssh "$SSH_TARGET" "rm -rf '$SITE_DIR/html.new'"
-          rsync -az --delete --link-dest="$SITE_DIR/html/" dist/ "$SSH_TARGET:$SITE_DIR/html.new/"
-
-      - name: Switch to the new build
-        id: switch
-        run: |
-          ssh "$SSH_TARGET" bash -s -- "$SITE_DIR" <<'REMOTE'
-          {
-          set -e
-          cd "$1"
-          [ -f html.new/index.html ] || { echo "The uploaded build has no index.html." >&2; exit 1; }
-          rm -rf html.prev
-          if [ -d html ]; then mv html html.prev; fi
-          mv html.new html
-          }
-          REMOTE
+        run: rsync -az --delete-after --delay-updates dist/ "$SSH_TARGET:$SITE_DIR/"
 
       # The served index.html must be the one just built: it names this
       # build's hashed JS and CSS files. The query string gets past caches.
@@ -130,31 +111,13 @@ jobs:
         run: |
           for _ in $(seq 1 10); do
             if curl -fsS -H 'Cache-Control: no-cache' "$SITE_URL/?deploy=$GITHUB_SHA" | cmp -s - dist/index.html; then
-              echo "$SITE_URL serves the new build. The previous one is kept in html.prev."
+              echo "$SITE_URL serves the new build."
               exit 0
             fi
             sleep 2
           done
           echo "$SITE_URL does not serve the new build." >&2
           exit 1
-
-      - name: Put the previous build back
-        if: failure() && steps.switch.outcome == 'success'
-        run: |
-          ssh "$SSH_TARGET" bash -s -- "$SITE_DIR" <<'REMOTE'
-          {
-          set -e
-          cd "$1"
-          if [ -d html.prev ]; then
-            rm -rf html.new
-            mv html html.new
-            mv html.prev html
-            echo "The previous build is live again. The failed one is in html.new."
-          else
-            echo "There is no previous build to put back (first deploy?). Check Nginx's root for tnanoba.com." >&2
-          fi
-          }
-          REMOTE
 
       # The runner is discarded after the job; remove the key anyway.
       - name: Remove the SSH key
