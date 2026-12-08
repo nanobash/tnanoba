@@ -11,7 +11,7 @@ export const expertise: ExpertiseArea[] = [
     icon: 'fullstack',
     title: 'Full-stack delivery',
     description:
-      'PHP, Go and Python backends, React and Vue.js frontends, and OpenAPI REST APIs (Redocly, Swagger) tested with Arazzo.',
+      'PHP, Node.js, Go and Python backends, React and Vue.js frontends, and OpenAPI REST APIs (Redocly, Swagger) tested with Arazzo.',
   },
   {
     icon: 'payments',
@@ -29,7 +29,7 @@ export const expertise: ExpertiseArea[] = [
     icon: 'insurance',
     title: 'Insurance platforms',
     description:
-      'Managing General Agent (MGA) systems on the Insly insurance broker platform, with Stripe payments and PHP, Python and Go services.',
+      'Managing General Agent (MGA) insurance systems at Insly, with Stripe payments and PHP, Node.js, Python and Go services.',
   },
   {
     icon: 'security',

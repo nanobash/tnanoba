@@ -46,7 +46,7 @@ export const experience: Job[] = [
     highlights: [
       'Owned projects end to end on the cryptocurrency wallet team, from requirements to production',
       'Developed blockchain transaction processing features for the wallet',
-      'Built internal tools and services in Python and Go, and contributed to R&D initiatives',
+      'Built internal tools and services in Python, Go and Node.js, and contributed to R&D initiatives',
       'Maintained and evolved the existing core platform alongside new feature work',
     ],
   },
@@ -63,7 +63,7 @@ export const experience: Job[] = [
     highlights: [
       'Developed new Managing General Agent (MGA) insurance systems',
       'Integrated Stripe payments into the insurance platform',
-      'Developed supporting services in Python and Go alongside the core insurance platform',
+      'Developed supporting services in Python, Go and Node.js alongside the core insurance platform',
       'Maintained and extended the legacy core codebase, analysing requirements and resolving defects',
     ],
   },
