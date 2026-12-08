@@ -23,7 +23,7 @@ export const experience: Job[] = [
     start: 'Jan 2022',
     end: 'Oct 2026',
     description: 'Fintech, payment and billing systems',
-    tags: ['Fintech', 'SaaS billing', 'PHP', 'Vue.js', 'Python'],
+    tags: ['Billing', 'Payments', 'KYC', 'PHP', 'TypeScript', 'Vue.js', 'Python'],
     highlights: [
       'Owned core subscription lifecycle features end to end on a multi-tenant SaaS billing platform, from design to production, as part of the Orders & Subscriptions team',
       'Implemented proration for mid-cycle plan changes, keeping billing accurate across billing periods and currencies',
@@ -42,12 +42,12 @@ export const experience: Job[] = [
     start: 'Jul 2020',
     end: 'Dec 2021',
     description: 'P2P cryptocurrency marketplace / financial services',
-    tags: ['Crypto', 'Wallet', 'Python', 'Go'],
+    tags: ['Fintech', 'Crypto', 'Wallet', 'PHP', 'Python', 'Go', 'Node.js'],
     highlights: [
       'Owned projects end to end on the cryptocurrency wallet team, from requirements to production',
       'Developed blockchain transaction processing features for the wallet',
-      'Built internal tools and services in Python and Go, and contributed to R&D initiatives',
-      'Maintained and evolved the existing core platform alongside new feature work',
+      'Built internal tools and services in Python, Go and Node.js, and contributed to R&D initiatives',
+      'Maintained and evolved the existing PHP core platform alongside new feature work',
     ],
   },
   {
@@ -59,11 +59,11 @@ export const experience: Job[] = [
     start: 'Sep 2017',
     end: 'Jun 2020',
     description: 'Insurance broker software',
-    tags: ['Insurance', 'Stripe', 'PHP', 'Python', 'Go'],
+    tags: ['Insurance', 'PHP', 'JavaScript', 'Vue.js', 'Python', 'Go', 'Node.js'],
     highlights: [
       'Developed new Managing General Agent (MGA) insurance systems',
       'Integrated Stripe payments into the insurance platform',
-      'Developed supporting services in Python and Go alongside the core insurance platform',
+      'Developed supporting services in Python, Go and Node.js alongside the core insurance platform',
       'Maintained and extended the legacy core codebase, analysing requirements and resolving defects',
     ],
   },
@@ -76,7 +76,7 @@ export const experience: Job[] = [
     start: 'Aug 2016',
     end: 'Aug 2017',
     description: 'Theatre planning and management system',
-    tags: ['TDD', 'Integrations'],
+    tags: ['Theatre', 'Admin Panel', 'PHP', 'JavaScript', 'Omniva', 'Integrations', 'TDD'],
     highlights: [
       'Developed and maintained features of the theatre planning and management system',
       'Integrated third-party services such as Directo and Omniva',
@@ -93,7 +93,7 @@ export const experience: Job[] = [
     start: 'May 2014',
     end: 'Oct 2016',
     description: 'Financial institution',
-    tags: ['Fintech', 'Team lead', 'Billing'],
+    tags: ['Team lead', 'Fintech', 'Credit', 'Billing', 'PHP', 'JavaScript', 'Integrations'],
     highlights: [
       'Built an online credit system from scratch',
       'Built a billing and top-up system that handled high-concurrency transactions reliably',
@@ -110,7 +110,7 @@ export const experience: Job[] = [
     start: 'Aug 2014',
     end: 'Feb 2015',
     description: 'European bookmaker company in Kazakhstan',
-    tags: ['LAMP', 'CMS', 'Reporting'],
+    tags: ['Team lead', 'CMS', 'Reporting', 'Business Intelligence'],
     highlights: [
       'Configured and supported the LAMP server environment',
       'Developed a content management system (CMS)',
@@ -127,7 +127,7 @@ export const experience: Job[] = [
     start: 'Oct 2012',
     end: 'Jul 2013',
     description: 'Billing systems',
-    tags: ['Billing', 'CMS'],
+    tags: ['Billing', 'CMS', 'PHP', 'JavaScript', 'Integrations'],
     highlights: [
       'Developed the content management system (CMS) for a billing project in Istanbul',
       'Contributed to the development and transformation of the billing system',
