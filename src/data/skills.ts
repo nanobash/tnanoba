@@ -91,11 +91,11 @@ export const skillGroups: SkillGroup[] = [
     skills: ['Prometheus', 'Grafana', 'Datadog', 'Graylog', 'Sentry'],
   },
   {
-    title: 'Ways of working',
-    skills: ['Shape Up', 'Scrum', 'Kanban', 'Jira', 'Git', 'Gitflow'],
-  },
-  {
     title: 'AI tooling',
     skills: ['Claude Code', 'Cursor', 'GitHub Copilot', 'Claude', 'ChatGPT', 'Gemini', 'Grok'],
+  },
+  {
+    title: 'Ways of working',
+    skills: ['Shape Up', 'Scrum', 'Kanban', 'Jira', 'Git', 'Gitflow'],
   },
 ]
