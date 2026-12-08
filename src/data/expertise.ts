@@ -11,7 +11,7 @@ export const expertise: ExpertiseArea[] = [
     icon: 'fullstack',
     title: 'Full-stack delivery',
     description:
-      'REST APIs specified in OpenAPI (Redocly, Swagger) and tested with Arazzo workflows, shipped with React and Vue.js frontends.',
+      'PHP, Go and Python backends, React and Vue.js frontends, and OpenAPI REST APIs (Redocly, Swagger) tested with Arazzo.',
   },
   {
     icon: 'payments',
