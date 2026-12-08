@@ -58,7 +58,7 @@ export const profile: Profile = {
   ],
   summary: [
     "I'm a senior software engineer with 14 years of full-stack experience, specialising in payments, billing and fintech. Most recently, I worked on the Billing team at Rebilly, building and delivering end-to-end subscription lifecycle capabilities for a multi-tenant SaaS platform, spanning REST API design, implementation, and production delivery, including proration, trials, coupons, and multi-currency payments.",
-    'I build backends in PHP/Symfony/Laravel, Go and Python, and frontends in React and Vue.js. My MSc in Cyber Security gives me a security-first mindset in design and code review, and I use AI-assisted development tools daily without compromising on quality.',
+    'I build backends in PHP/Symfony/Laravel, Node.js, Go and Python, and frontends in React and Vue.js. My MSc in Cyber Security gives me a security-first mindset in design and code review, and I use AI-assisted development tools daily without compromising on quality.',
   ],
   waysOfWorking: [
     { label: 'Shape Up', href: 'https://basecamp.com/shapeup' },

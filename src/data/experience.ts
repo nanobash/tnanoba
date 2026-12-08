@@ -42,7 +42,7 @@ export const experience: Job[] = [
     start: 'Jul 2020',
     end: 'Dec 2021',
     description: 'P2P cryptocurrency marketplace / financial services',
-    tags: ['Crypto', 'Wallet', 'Python', 'Go'],
+    tags: ['Crypto', 'Wallet', 'Python', 'Go', 'Node.js'],
     highlights: [
       'Owned projects end to end on the cryptocurrency wallet team, from requirements to production',
       'Developed blockchain transaction processing features for the wallet',
@@ -59,7 +59,7 @@ export const experience: Job[] = [
     start: 'Sep 2017',
     end: 'Jun 2020',
     description: 'Insurance broker software',
-    tags: ['Insurance', 'Stripe', 'PHP', 'Python', 'Go'],
+    tags: ['Insurance', 'Stripe', 'PHP', 'Python', 'Go', 'Node.js'],
     highlights: [
       'Developed new Managing General Agent (MGA) insurance systems',
       'Integrated Stripe payments into the insurance platform',
