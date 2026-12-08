@@ -1,4 +1,4 @@
-export type ExpertiseIcon = 'billing' | 'payments' | 'fullstack' | 'security'
+export type ExpertiseIcon = 'billing' | 'payments' | 'fullstack' | 'insurance' | 'security'
 
 export type ExpertiseArea = {
   icon: ExpertiseIcon
@@ -8,27 +8,33 @@ export type ExpertiseArea = {
 
 export const expertise: ExpertiseArea[] = [
   {
-    icon: 'billing',
-    title: 'Subscription billing',
+    icon: 'fullstack',
+    title: 'Full-stack delivery',
     description:
-      'Proration for mid-cycle plan changes, free trials, coupons and multi-currency billing on multi-tenant SaaS platforms.',
+      'PHP, Go and Python backends, React and Vue.js frontends, and OpenAPI REST APIs (Redocly, Swagger) tested with Arazzo.',
   },
   {
     icon: 'payments',
     title: 'Payments and fintech',
     description:
-      'Stripe integrations, cryptocurrency wallet transaction processing, online credit and high-concurrency top-up systems.',
+      'Stripe integrations, cryptocurrency transactions, online credit and high-concurrency top-up systems.',
   },
   {
-    icon: 'fullstack',
-    title: 'Full-stack delivery',
+    icon: 'billing',
+    title: 'Billing',
     description:
-      'REST APIs documented with OpenAPI, shipped together with React and Vue.js frontends.',
+      'Proration for mid-cycle plan changes, free trials, coupons and multi-currency billing on multi-tenant SaaS platforms.',
+  },
+  {
+    icon: 'insurance',
+    title: 'Insurance platforms',
+    description:
+      'Managing General Agent (MGA) systems on the Insly insurance broker platform, with Stripe payments and PHP, Python and Go services.',
   },
   {
     icon: 'security',
     title: 'Security-minded engineering',
     description:
-      'An MSc in Cyber Security applied to system design, code review and handling sensitive financial data.',
+      'An MSc in Cyber Security that shapes my everyday engineering practice — from designing secure and resilient systems to writing maintainable code, conducting thorough code reviews, identifying potential vulnerabilities, and building software with security, reliability, and data protection in mind.',
   },
 ]

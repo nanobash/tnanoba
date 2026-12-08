@@ -1,20 +1,20 @@
 import { skillGroups } from '../data/skills'
 import { Section } from './Section'
-import { Tag } from './Tag'
+import { CopyTag } from './CopyTag'
 
 export function Skills() {
   return (
-    <Section id="skills" number="04" title="Skills">
-      <dl className="divide-y divide-slate-200">
+    <Section id="skills" number="03" title="Skills">
+      <dl className="divide-y divide-line">
         {skillGroups.map((group) => (
           <div key={group.title} className="grid gap-3 py-4 sm:grid-cols-[10rem_1fr] sm:gap-6">
-            <dt className="pt-1 text-sm text-slate-500">{group.title}</dt>
+            <dt className="pt-1 text-sm text-subtle">{group.title}</dt>
 
             <dd>
               <ul className="flex flex-wrap gap-2">
                 {group.skills.map((skill) => (
-                  <li key={skill.name}>
-                    <Tag highlighted={skill.core}>{skill.name}</Tag>
+                  <li key={skill}>
+                    <CopyTag value={skill} />
                   </li>
                 ))}
               </ul>
@@ -22,11 +22,6 @@ export function Skills() {
           </div>
         ))}
       </dl>
-
-      <p className="mt-6 flex items-center gap-2 text-xs text-slate-500">
-        <span className="size-3 rounded-full bg-blue-900" aria-hidden="true" />
-        Core stack
-      </p>
     </Section>
   )
 }

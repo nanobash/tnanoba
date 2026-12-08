@@ -59,7 +59,7 @@ export const experience: Job[] = [
     start: 'Sep 2017',
     end: 'Jun 2020',
     description: 'Insurance broker software',
-    tags: ['Insurance', 'Stripe', 'Python', 'Go'],
+    tags: ['Insurance', 'Stripe', 'PHP', 'Python', 'Go'],
     highlights: [
       'Developed new Managing General Agent (MGA) insurance systems',
       'Integrated Stripe payments into the insurance platform',
