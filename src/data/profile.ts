@@ -12,7 +12,7 @@ export type ExternalLink = {
 }
 
 export type WayOfWorking = ExternalLink & {
-  detail?: ExternalLink
+  detail?: string
 }
 
 export type Stat = {
@@ -68,10 +68,7 @@ export const profile: Profile = {
     {
       label: 'Git',
       href: 'https://git-scm.com',
-      detail: {
-        label: 'Gitflow',
-        href: 'https://nvie.com/posts/a-successful-git-branching-model/',
-      },
+      detail: 'Gitflow',
     },
   ],
   email: 'tnanobashvili92@gmail.com',

@@ -36,12 +36,7 @@ export function Hero() {
           <Fragment key={way.label}>
             {index > 0 && ' · '}
             <TextLink href={way.href}>{way.label}</TextLink>
-            {way.detail && (
-              <>
-                {' ('}
-                <TextLink href={way.detail.href}>{way.detail.label}</TextLink>)
-              </>
-            )}
+            {way.detail && ` (${way.detail})`}
           </Fragment>
         ))}
       </p>
