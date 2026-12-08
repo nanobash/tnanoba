@@ -44,7 +44,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: 'Data',
-    skills: ['MySQL', 'PostgreSQL', 'MongoDB', 'Redis', 'Elasticsearch'],
+    skills: ['MySQL', 'PostgreSQL', 'SQLite', 'MongoDB', 'Redis', 'Elasticsearch'],
   },
   {
     title: 'APIs & architecture',
