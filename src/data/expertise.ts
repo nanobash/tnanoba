@@ -29,7 +29,7 @@ export const expertise: ExpertiseArea[] = [
     icon: 'insurance',
     title: 'Insurance platforms',
     description:
-      'Managing General Agent (MGA) systems on the Insly insurance broker platform, with Stripe payments and Python and Go services.',
+      'Managing General Agent (MGA) systems on the Insly insurance broker platform, with Stripe payments and PHP, Python and Go services.',
   },
   {
     icon: 'security',
