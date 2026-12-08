@@ -94,7 +94,16 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: 'AI tooling',
-    skills: ['Claude Code', 'Codex', 'Cursor', 'GitHub Copilot', 'Claude', 'ChatGPT', 'Gemini', 'Grok'],
+    skills: [
+      'Claude Code',
+      'Codex',
+      'Cursor',
+      'GitHub Copilot',
+      'Claude',
+      'ChatGPT',
+      'Gemini',
+      'Grok',
+    ],
   },
   {
     title: 'Ways of working',
