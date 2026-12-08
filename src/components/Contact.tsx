@@ -25,7 +25,14 @@ export function Contact() {
           ))}
         </div>
 
-        <p className="mt-6 font-mono text-sm text-subtle">{profile.email}</p>
+        <p className="mt-6 font-mono text-sm text-subtle">
+          <a
+            href={`mailto:${profile.email}`}
+            className="underline-offset-4 transition hover:text-accent hover:underline"
+          >
+            {profile.email}
+          </a>
+        </p>
       </div>
     </Section>
   )
