@@ -9,13 +9,14 @@
 #   html       the live build
 #   html.new   the upload in progress (or a build that failed the check)
 #   html.prev  the build before the live one
-# The job logs in as tnanoba, a user that owns only /var/www/tnanoba. The
-# site is static, so nothing is restarted and tnanoba needs no sudo rights.
+# The job logs in as ghvino, the user that also runs ghvinobistve.com on the
+# same droplet; ghvino must own /var/www/tnanoba. The site is static, so
+# nothing is restarted and the job uses no sudo.
 #
 # The secrets belong to the "production" environment (Settings ->
 # Environments -> production):
-#   DEPLOY_SSH_KEY       private key that logs in as tnanoba on the droplet
-#                        (its public half is in tnanoba's authorized_keys,
+#   DEPLOY_SSH_KEY       private key that logs in as ghvino on the droplet
+#                        (its public half is in ghvino's authorized_keys,
 #                        marked "restrict").
 #   DEPLOY_KNOWN_HOSTS   the droplet's host keys (ssh-keyscan output), so
 #                        the job only ever connects to the real server.
@@ -51,7 +52,7 @@ jobs:
       name: production
       url: https://tnanoba.com
     env:
-      SSH_TARGET: tnanoba@tnanoba.com
+      SSH_TARGET: ghvino@tnanoba.com
       SITE_DIR: /var/www/tnanoba
       SITE_URL: https://tnanoba.com
     steps:
