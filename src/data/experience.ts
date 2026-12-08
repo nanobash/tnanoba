@@ -42,12 +42,12 @@ export const experience: Job[] = [
     start: 'Jul 2020',
     end: 'Dec 2021',
     description: 'P2P cryptocurrency marketplace / financial services',
-    tags: ['Fintech', 'Crypto', 'Wallet', 'Python', 'Go', 'Node.js'],
+    tags: ['Fintech', 'Crypto', 'Wallet', 'PHP', 'Python', 'Go', 'Node.js'],
     highlights: [
       'Owned projects end to end on the cryptocurrency wallet team, from requirements to production',
       'Developed blockchain transaction processing features for the wallet',
       'Built internal tools and services in Python, Go and Node.js, and contributed to R&D initiatives',
-      'Maintained and evolved the existing core platform alongside new feature work',
+      'Maintained and evolved the existing PHP core platform alongside new feature work',
     ],
   },
   {
@@ -59,7 +59,7 @@ export const experience: Job[] = [
     start: 'Sep 2017',
     end: 'Jun 2020',
     description: 'Insurance broker software',
-    tags: ['Insurance', 'Stripe', 'PHP', 'JavaScript', 'Vue.js', 'Python', 'Go', 'Node.js'],
+    tags: ['Insurance', 'PHP', 'JavaScript', 'Vue.js', 'Python', 'Go', 'Node.js'],
     highlights: [
       'Developed new Managing General Agent (MGA) insurance systems',
       'Integrated Stripe payments into the insurance platform',
