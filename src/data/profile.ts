@@ -36,8 +36,8 @@ export const profile: Profile = {
   location: 'Tbilisi, Georgia · Remote',
   openToWork: true,
   links: [
-    { label: 'GitHub', href: 'https://github.com/nanobash', icon: 'github' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/nanobash', icon: 'linkedin' },
+    { label: 'GitHub', href: 'https://github.com/nanobash', icon: 'github' },
     {
       label: 'Stack Overflow',
       href: 'https://stackoverflow.com/users/nanobash',
