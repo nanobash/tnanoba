@@ -1,7 +1,9 @@
 import { ArrowDown } from 'lucide-react'
+import { Fragment } from 'react'
 import { profile } from '../data/profile'
 import { BrandIcon } from './BrandIcon'
 import { ButtonLink } from './ButtonLink'
+import { TextLink } from './TextLink'
 
 export function Hero() {
   return (
@@ -29,7 +31,19 @@ export function Hero() {
       </div>
 
       <p className="mt-4 text-sm text-subtle">
-        Ways of working: {profile.waysOfWorking.join(' · ')}
+        Ways of working:{' '}
+        {profile.waysOfWorking.map((way, index) => (
+          <Fragment key={way.label}>
+            {index > 0 && ' · '}
+            <TextLink href={way.href}>{way.label}</TextLink>
+            {way.detail && (
+              <>
+                {' ('}
+                <TextLink href={way.detail.href}>{way.detail.label}</TextLink>)
+              </>
+            )}
+          </Fragment>
+        ))}
       </p>
 
       <div className="mt-8 flex flex-wrap items-center gap-3">

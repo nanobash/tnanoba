@@ -6,6 +6,15 @@ export type Link = {
   icon: LinkIcon
 }
 
+export type ExternalLink = {
+  label: string
+  href: string
+}
+
+export type WayOfWorking = ExternalLink & {
+  detail?: ExternalLink
+}
+
 export type Stat = {
   value: string
   label: string
@@ -19,7 +28,7 @@ export type Profile = {
   links: Link[]
   stats: Stat[]
   summary: string[]
-  waysOfWorking: string[]
+  waysOfWorking: WayOfWorking[]
   email: string
   contact: {
     heading: string
@@ -51,7 +60,20 @@ export const profile: Profile = {
     "I'm a senior software engineer with 14 years of full-stack experience, specialising in payments, billing and fintech. Most recently, I worked on the Billing team at Rebilly, building and delivering end-to-end subscription lifecycle capabilities for a multi-tenant SaaS platform, spanning REST API design, implementation, and production delivery, including proration, trials, coupons, and multi-currency payments.",
     'I build backends in PHP/Symfony/Laravel, Go and Python, and frontends in React and Vue.js. My MSc in Cyber Security gives me a security-first mindset in design and code review, and I use AI-assisted development tools daily without compromising on quality.',
   ],
-  waysOfWorking: ['Shape Up', 'Scrum', 'Kanban', 'Jira', 'Git (Gitflow)'],
+  waysOfWorking: [
+    { label: 'Shape Up', href: 'https://basecamp.com/shapeup' },
+    { label: 'Scrum', href: 'https://scrumguides.org' },
+    { label: 'Kanban', href: 'https://kanban.university' },
+    { label: 'Jira', href: 'https://www.atlassian.com/software/jira' },
+    {
+      label: 'Git',
+      href: 'https://git-scm.com',
+      detail: {
+        label: 'Gitflow',
+        href: 'https://nvie.com/posts/a-successful-git-branching-model/',
+      },
+    },
+  ],
   email: 'tnanobashvili92@gmail.com',
   contact: {
     heading: "Let's build something reliable",
