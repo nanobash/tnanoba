@@ -23,7 +23,7 @@ export const experience: Job[] = [
     start: 'Jan 2022',
     end: 'Oct 2026',
     description: 'Fintech, payment and billing systems',
-    tags: ['Fintech', 'Billing', 'Payments', 'KYC', 'PHP', 'TypeScript', 'Vue.js', 'Python'],
+    tags: ['Billing', 'Payments', 'KYC', 'PHP', 'TypeScript', 'Vue.js', 'Python'],
     highlights: [
       'Owned core subscription lifecycle features end to end on a multi-tenant SaaS billing platform, from design to production, as part of the Orders & Subscriptions team',
       'Implemented proration for mid-cycle plan changes, keeping billing accurate across billing periods and currencies',
