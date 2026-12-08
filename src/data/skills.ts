@@ -51,6 +51,7 @@ export const skillGroups: SkillGroup[] = [
     skills: [
       'REST',
       'OpenAPI',
+      'Swagger',
       'Arazzo',
       'JSON-RPC',
       'XML-RPC',
