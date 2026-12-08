@@ -30,6 +30,8 @@ export type Profile = {
   summary: string[]
   waysOfWorking: WayOfWorking[]
   email: string
+  /** PDF version of the CV in public/, without the phone number. */
+  cvFile: string
   contact: {
     heading: string
     note: string
@@ -72,6 +74,7 @@ export const profile: Profile = {
     },
   ],
   email: 'tnanobashvili92@gmail.com',
+  cvFile: 'Tornike_Nanobashvili_CV.pdf',
   contact: {
     heading: "Let's build something reliable",
     note: 'Open to senior full-stack and backend roles, remote or in Tbilisi, Georgia. The quickest way to reach me is by email or LinkedIn.',
