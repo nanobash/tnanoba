@@ -14,7 +14,7 @@ export function Contact() {
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <ButtonLink href={`mailto:${profile.email}`} variant="primary">
             <Mail className="size-4" aria-hidden="true" />
-            Say hello
+            Email me
           </ButtonLink>
 
           {profile.links.map((link) => (
