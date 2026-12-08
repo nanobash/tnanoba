@@ -8,10 +8,10 @@ export type ExpertiseArea = {
 
 export const expertise: ExpertiseArea[] = [
   {
-    icon: 'billing',
-    title: 'Subscription billing',
+    icon: 'fullstack',
+    title: 'Full-stack delivery',
     description:
-      'Proration for mid-cycle plan changes, free trials, coupons and multi-currency billing on multi-tenant SaaS platforms.',
+      'REST APIs documented with OpenAPI, shipped together with React and Vue.js frontends.',
   },
   {
     icon: 'payments',
@@ -20,10 +20,10 @@ export const expertise: ExpertiseArea[] = [
       'Stripe integrations, cryptocurrency wallet transaction processing, online credit and high-concurrency top-up systems.',
   },
   {
-    icon: 'fullstack',
-    title: 'Full-stack delivery',
+    icon: 'billing',
+    title: 'Subscription billing',
     description:
-      'REST APIs documented with OpenAPI, shipped together with React and Vue.js frontends.',
+      'Proration for mid-cycle plan changes, free trials, coupons and multi-currency billing on multi-tenant SaaS platforms.',
   },
   {
     icon: 'security',
