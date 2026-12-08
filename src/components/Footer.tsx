@@ -8,7 +8,10 @@ export function Footer() {
     <footer className="border-t border-line">
       <div className="mx-auto flex max-w-3xl flex-col items-center justify-between gap-2 px-6 py-8 text-center text-sm text-subtle sm:flex-row sm:text-left">
         <p>
-          © {year} {profile.name}
+          © {year}{' '}
+          <TextLink href="#top" external={false}>
+            {profile.name}
+          </TextLink>
         </p>
         <p>
           Built with <TextLink href="https://react.dev">React</TextLink>,{' '}
