@@ -35,6 +35,6 @@ export const expertise: ExpertiseArea[] = [
     icon: 'security',
     title: 'Security-minded engineering',
     description:
-      'An MSc in Cyber Security applied to system design, code review and handling sensitive financial data.',
+      'An MSc in Cyber Security from TalTech and the University of Tartu, applied daily to system design, code review and protecting sensitive payment, billing and wallet data.',
   },
 ]
