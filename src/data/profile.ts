@@ -14,7 +14,6 @@ export type Stat = {
 export type Profile = {
   name: string
   role: string
-  tagline: string
   location: string
   openToWork: boolean
   links: Link[]
@@ -31,8 +30,6 @@ export type Profile = {
 export const profile: Profile = {
   name: 'Tornike Nanobashvili',
   role: 'Senior Software Engineer',
-  tagline:
-    '14 years engineering the systems where money moves: billing and subscriptions, payments, and cryptocurrency wallets, built end to end.',
   location: 'Tbilisi, Georgia · Remote',
   openToWork: true,
   links: [

@@ -11,7 +11,7 @@ const icons: Record<ExpertiseIcon, LucideIcon> = {
 
 export function Expertise() {
   return (
-    <Section id="expertise" number="02" title="Expertise">
+    <Section id="expertise" number="01" title="Expertise">
       <div className="grid gap-4 sm:grid-cols-2">
         {expertise.map((area) => {
           const Icon = icons[area.icon]

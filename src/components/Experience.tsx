@@ -65,7 +65,7 @@ export function Experience() {
   const earlier = experience.slice(RECENT_COUNT)
 
   return (
-    <Section id="experience" number="03" title="Experience">
+    <Section id="experience" number="02" title="Experience">
       <ol className="space-y-12 border-l border-line pl-6">
         {recent.map((job, index) => (
           <li key={`${job.company}-${job.start}`} className="relative">

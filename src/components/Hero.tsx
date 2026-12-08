@@ -17,9 +17,20 @@ export function Hero() {
 
       <p className="mt-3 text-xl font-semibold text-subtle sm:text-2xl">{profile.role}</p>
 
-      <p className="mt-6 max-w-xl text-justify text-lg text-muted">{profile.tagline}</p>
-
       <p className="mt-2 text-sm text-subtle">{profile.location}</p>
+
+      <div
+        id="about"
+        className="mt-8 max-w-2xl space-y-4 text-lg leading-relaxed hyphens-auto text-muted sm:text-justify"
+      >
+        {profile.summary.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </div>
+
+      <p className="mt-4 text-sm text-subtle">
+        Ways of working: {profile.waysOfWorking.join(' · ')}
+      </p>
 
       <div className="mt-8 flex flex-wrap items-center gap-3">
         <ButtonLink href="#contact" variant="primary">

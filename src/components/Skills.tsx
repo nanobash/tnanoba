@@ -4,7 +4,7 @@ import { CopyTag } from './CopyTag'
 
 export function Skills() {
   return (
-    <Section id="skills" number="04" title="Skills">
+    <Section id="skills" number="03" title="Skills">
       <dl className="divide-y divide-line">
         {skillGroups.map((group) => (
           <div key={group.title} className="grid gap-3 py-4 sm:grid-cols-[10rem_1fr] sm:gap-6">
