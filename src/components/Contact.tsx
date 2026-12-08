@@ -1,4 +1,4 @@
-import { Mail } from 'lucide-react'
+import { Download, Mail } from 'lucide-react'
 import { profile } from '../data/profile'
 import { BrandIcon } from './BrandIcon'
 import { ButtonLink } from './ButtonLink'
@@ -25,12 +25,23 @@ export function Contact() {
           ))}
         </div>
 
-        <p className="mt-6 font-mono text-sm text-subtle">
+        <p className="mt-6 flex flex-col items-center gap-2 font-mono text-sm text-subtle sm:flex-row sm:justify-center sm:gap-3">
           <a
             href={`mailto:${profile.email}`}
             className="underline-offset-4 transition hover:text-accent hover:underline"
           >
             {profile.email}
+          </a>
+          <span aria-hidden="true" className="hidden sm:inline">
+            ·
+          </span>
+          <a
+            href={`${import.meta.env.BASE_URL}${profile.cvFile}`}
+            download={profile.cvFile}
+            className="inline-flex items-center gap-1.5 underline-offset-4 transition hover:text-accent hover:underline"
+          >
+            <Download className="size-3.5" aria-hidden="true" />
+            Download CV (PDF)
           </a>
         </p>
       </div>
