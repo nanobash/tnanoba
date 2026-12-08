@@ -5,6 +5,8 @@ type ButtonLinkProps = {
   children: ReactNode
   variant?: 'primary' | 'secondary'
   external?: boolean
+  /** Downloads the linked file under this name instead of opening it. */
+  download?: string
 }
 
 const variants = {
@@ -12,11 +14,18 @@ const variants = {
   secondary: 'border border-line text-fg hover:border-accent hover:text-accent',
 }
 
-export function ButtonLink({ href, children, variant = 'secondary', external }: ButtonLinkProps) {
+export function ButtonLink({
+  href,
+  children,
+  variant = 'secondary',
+  external,
+  download,
+}: ButtonLinkProps) {
   return (
     <a
       href={href}
       {...(external && { target: '_blank', rel: 'noreferrer' })}
+      download={download}
       className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${variants[variant]}`}
     >
       {children}

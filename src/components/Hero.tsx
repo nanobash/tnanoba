@@ -1,4 +1,4 @@
-import { ArrowDown } from 'lucide-react'
+import { ArrowDown, Download } from 'lucide-react'
 import { Fragment } from 'react'
 import { profile } from '../data/profile'
 import { BrandIcon } from './BrandIcon'
@@ -48,6 +48,10 @@ export function Hero() {
         <ButtonLink href="#experience">
           <ArrowDown className="size-4" aria-hidden="true" />
           View experience
+        </ButtonLink>
+        <ButtonLink href={`${import.meta.env.BASE_URL}${profile.cvFile}`} download={profile.cvFile}>
+          <Download className="size-4" aria-hidden="true" />
+          Download CV
         </ButtonLink>
 
         <ul className="flex items-center gap-1 sm:ml-2">
