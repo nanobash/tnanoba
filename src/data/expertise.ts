@@ -1,4 +1,4 @@
-export type ExpertiseIcon = 'billing' | 'payments' | 'fullstack' | 'security'
+export type ExpertiseIcon = 'billing' | 'payments' | 'fullstack' | 'insurance' | 'security'
 
 export type ExpertiseArea = {
   icon: ExpertiseIcon
@@ -17,13 +17,19 @@ export const expertise: ExpertiseArea[] = [
     icon: 'payments',
     title: 'Payments and fintech',
     description:
-      'Stripe integrations, cryptocurrency wallet transaction processing, online credit and high-concurrency top-up systems.',
+      'Stripe integrations, cryptocurrency transactions, online credit and high-concurrency top-up systems.',
   },
   {
     icon: 'billing',
     title: 'Billing',
     description:
       'Proration for mid-cycle plan changes, free trials, coupons and multi-currency billing on multi-tenant SaaS platforms.',
+  },
+  {
+    icon: 'insurance',
+    title: 'Insurance platforms',
+    description:
+      'Managing General Agent (MGA) systems on the Insly insurance broker platform, with Stripe payments and Python and Go services.',
   },
   {
     icon: 'security',
