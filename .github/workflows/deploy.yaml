@@ -1,0 +1,161 @@
+# Deploy: puts the latest main live on tnanoba.com. Started by hand only:
+# Actions -> Deploy -> Run workflow.
+#
+# It checks the code as Verify does (lint, format, types and build), then
+# uploads dist/ to the droplet beside the live build, swaps it in, and checks
+# that tnanoba.com serves it. If it does not, the previous build is put back.
+#
+# On the droplet, Nginx serves /var/www/tnanoba/html for tnanoba.com:
+#   html       the live build
+#   html.new   the upload in progress (or a build that failed the check)
+#   html.prev  the build before the live one
+# The job logs in as tnanoba, a user that owns only /var/www/tnanoba. The
+# site is static, so nothing is restarted and tnanoba needs no sudo rights.
+#
+# The secrets belong to the "production" environment (Settings ->
+# Environments -> production):
+#   DEPLOY_SSH_KEY       private key that logs in as tnanoba on the droplet
+#                        (its public half is in tnanoba's authorized_keys,
+#                        marked "restrict").
+#   DEPLOY_KNOWN_HOSTS   the droplet's host keys (ssh-keyscan output), so
+#                        the job only ever connects to the real server.
+# The environment must allow deployments from main only ("Deployment
+# branches and tags": Selected, main). The "if" on the job below lives in
+# each branch's copy of this file, so on its own it cannot keep the key
+# away from a workflow edited on another branch.
+
+name: Deploy
+
+on:
+  workflow_dispatch:
+
+# Read the code only. The droplet is reached with the SSH key, not with
+# GitHub's token.
+permissions:
+  contents: read
+
+# One deploy at a time. A second one waits; a running deploy is never
+# cancelled halfway.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy main to tnanoba.com
+    # Only main goes live, whichever branch the button was used on.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://tnanoba.com
+    env:
+      SSH_TARGET: tnanoba@tnanoba.com
+      SITE_DIR: /var/www/tnanoba
+      SITE_URL: https://tnanoba.com
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 12
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Check formatting
+        run: pnpm format:check
+
+      - name: Type-check and build
+        run: pnpm build
+
+      - name: Set up SSH to the droplet
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          [ -n "$DEPLOY_SSH_KEY" ] && [ -n "$DEPLOY_KNOWN_HOSTS" ] || {
+            echo "DEPLOY_SSH_KEY and DEPLOY_KNOWN_HOSTS must be set in the production environment." >&2
+            exit 1
+          }
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/deploy_key ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<'EOF'
+          Host tnanoba.com
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+          EOF
+
+      # Into html.new, beside the live build. It starts empty, so nothing
+      # left from an earlier failed upload goes live. Files that did not
+      # change are hard-linked from the live build instead of sent.
+      - name: Upload the build
+        run: |
+          ssh "$SSH_TARGET" "rm -rf '$SITE_DIR/html.new'"
+          rsync -az --delete --link-dest="$SITE_DIR/html/" dist/ "$SSH_TARGET:$SITE_DIR/html.new/"
+
+      - name: Switch to the new build
+        id: switch
+        run: |
+          ssh "$SSH_TARGET" bash -s -- "$SITE_DIR" <<'REMOTE'
+          {
+          set -e
+          cd "$1"
+          [ -f html.new/index.html ] || { echo "The uploaded build has no index.html." >&2; exit 1; }
+          rm -rf html.prev
+          if [ -d html ]; then mv html html.prev; fi
+          mv html.new html
+          }
+          REMOTE
+
+      # The served index.html must be the one just built: it names this
+      # build's hashed JS and CSS files. The query string gets past caches.
+      - name: Check that tnanoba.com serves the new build
+        run: |
+          for _ in $(seq 1 10); do
+            if curl -fsS -H 'Cache-Control: no-cache' "$SITE_URL/?deploy=$GITHUB_SHA" | cmp -s - dist/index.html; then
+              echo "$SITE_URL serves the new build. The previous one is kept in html.prev."
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "$SITE_URL does not serve the new build." >&2
+          exit 1
+
+      - name: Put the previous build back
+        if: failure() && steps.switch.outcome == 'success'
+        run: |
+          ssh "$SSH_TARGET" bash -s -- "$SITE_DIR" <<'REMOTE'
+          {
+          set -e
+          cd "$1"
+          if [ -d html.prev ]; then
+            rm -rf html.new
+            mv html html.new
+            mv html.prev html
+            echo "The previous build is live again. The failed one is in html.new."
+          else
+            echo "There is no previous build to put back (first deploy?). Check Nginx's root for tnanoba.com." >&2
+          fi
+          }
+          REMOTE
+
+      # The runner is discarded after the job; remove the key anyway.
+      - name: Remove the SSH key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
