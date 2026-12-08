@@ -35,6 +35,6 @@ export const expertise: ExpertiseArea[] = [
     icon: 'security',
     title: 'Security-minded engineering',
     description:
-      'An MSc in Cyber Security put to work every day: threat-aware system design, careful code review, and protecting the sensitive payment, billing and wallet data fintech runs on.',
+      'An MSc in Cyber Security that shapes my everyday engineering practice — from designing secure and resilient systems to writing maintainable code, conducting thorough code reviews, identifying potential vulnerabilities, and building software with security, reliability, and data protection in mind.',
   },
 ]
