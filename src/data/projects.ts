@@ -13,7 +13,7 @@ export const projects: Project[] = [
     description: "Website for my family's natural Kvevri winery in Kardenakhi, Kakheti",
     tags: ['React', 'TypeScript', 'Next.js', 'Node.js', 'SQLite', 'Telegram'],
     highlights: [
-      'Built on my own with React, TypeScript and Next.js, backed by Node.js and SQLite, with a Telegram integration',
+      'Designed and built end to end as the sole developer, with React, TypeScript, Next.js, Node.js, SQLite and Telegram',
       'Available in Georgian, English and Russian, with a localised URL for every page',
       'Wine catalogue with a page per wine, and international awards linked to their certificates',
       'Pages are pre-rendered and served from a self-hosted Nginx server on Ubuntu',
