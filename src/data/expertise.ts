@@ -21,7 +21,7 @@ export const expertise: ExpertiseArea[] = [
   },
   {
     icon: 'billing',
-    title: 'Subscription billing',
+    title: 'Billing',
     description:
       'Proration for mid-cycle plan changes, free trials, coupons and multi-currency billing on multi-tenant SaaS platforms.',
   },
