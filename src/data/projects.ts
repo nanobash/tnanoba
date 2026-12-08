@@ -11,9 +11,9 @@ export const projects: Project[] = [
     name: 'Ghvinobistve',
     url: 'https://ghvinobistve.com',
     description: "Website for my family's natural Kvevri winery in Kardenakhi, Kakheti",
-    tags: ['Next.js', 'React', 'Tailwind CSS', 'i18n', 'Nginx'],
+    tags: ['React', 'TypeScript', 'Next.js', 'Node.js', 'SQLite', 'Telegram'],
     highlights: [
-      'Built the site with Next.js, React and Tailwind CSS',
+      'Built on my own with React, TypeScript and Next.js, backed by Node.js and SQLite, with a Telegram integration',
       'Available in Georgian, English and Russian, with a localised URL for every page',
       'Wine catalogue with a page per wine, and international awards linked to their certificates',
       'Pages are pre-rendered and served from a self-hosted Nginx server on Ubuntu',
