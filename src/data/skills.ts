@@ -65,10 +65,15 @@ export const skillGroups: SkillGroup[] = [
     title: 'Domain',
     skills: [
       'Multi-tenant SaaS',
-      'Subscription billing',
+      'Billing',
       'Proration, trials & coupons',
-      'Payment gateway integration (Stripe)',
-      'Blockchain transactions',
+      'Payment gateway integrations',
+      'Integrations with third-party services',
+      'Blockchain',
+      'Insurance platforms',
+      'KYC & AML',
+      'High-concurrency top-up systems',
+      'Admin panels & dashboards',
     ],
   },
   {
