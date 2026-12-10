@@ -10,7 +10,7 @@ export const projects: Project[] = [
   {
     name: 'Ghvinobistve',
     url: 'https://ghvinobistve.com',
-    description: "Website for my family's natural Kvevri winery in Kardenakhi, Kakheti",
+    description: "Website for my family's natural Kvevri winery in Kardenakhi, Kakheti, Georgia",
     tags: ['React', 'TypeScript', 'Next.js', 'Node.js', 'SQLite', 'Telegram', 'Google Analytics'],
     highlights: [
       'Designed and built end to end as the sole developer, with React, TypeScript, Next.js, Node.js, SQLite and Telegram',
