@@ -14,7 +14,7 @@ The site is a single page that covers:
 
 The CV can also be downloaded as a PDF, from the top of the page and from the Contact section.
 
-It works on desktop and mobile, and has light and dark themes.
+It works on both desktop and mobile, with light and dark themes.
 
 ## Built with
 
